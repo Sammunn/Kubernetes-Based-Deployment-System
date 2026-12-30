@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Kubernetes Dashboard</title>
+    <title>Kubernetes Deployment System</title>
 
     <style>
         body {
@@ -64,6 +64,7 @@
 
         <div class="card">
 
+            <p>Welcome to Kubernetes Deployment System!</p>
             <h1>Kubernetes Deployment System</h1>
 
             <p>Application Monitoring Dashboard</p>
@@ -97,7 +98,7 @@
             const data = await response.json();
 
                 result.innerText =
-                    data.status + " - " + data.message;
+                    data.status + " - " + data.message + " (Pod: " + data.pod + ")";
 
             } catch (error) {
 
