@@ -1,26 +1,22 @@
 const express = require("express");
+const os = require("os");
+const path = require("path");
 
 const app = express();
-
 const PORT = 3000;
 
-// Serve frontend files
-app.use(express.static("public"));
+// Dashboard page from the public folder
+app.use(express.static(path.join(__dirname, "public")));
 
-// Homepage
-app.get("/", (req, res) => {
-    res.send("Welcome to Kubernetes Deployment System!");
-});
-
-// Health check API
+// Health check API (pod name shows which replica answered)
 app.get("/health", (req, res) => {
     res.status(200).json({
         status: "Healthy",
-        message: "Application is running successfully!"
+        message: "Application is running successfully!",
+        pod: os.hostname()
     });
 });
 
-// Start server
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
 });
